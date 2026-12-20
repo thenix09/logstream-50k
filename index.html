@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LOGSTREAM 50K · Thenix</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css?v=3"><script defer src="generator.js"></script><script defer src="app.js?v=3"></script></head>
+<body>
+<header><h1><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M1 12 18 3l17 9-17 9zM1 19l17 9 17-9M1 26l17 9 17-9" stroke="#5df4da" stroke-width="3" fill="none"/></svg>LOGSTREAM <em>50K</em></h1><small>THENIX / OBSERVABILITY</small><strong id="state">Live</strong><button id="pause">Pause stream</button></header>
+<main>
+<section class="stats" aria-label="Stream statistics">
+<svg class="orbit" viewBox="-240 -110 480 220" aria-hidden="true" fill="none">
+<defs>
+<linearGradient id="steel"><stop stop-color="#405053"/><stop offset=".07" stop-color="#edf7f4"/><stop offset=".25" stop-color="#97aaaa"/><stop offset=".48" stop-color="#384744"/><stop offset=".76" stop-color="#0c1619"/><stop offset=".94" stop-color="#445756"/><stop offset="1" stop-color="#abc7be"/></linearGradient>
+<linearGradient id="lid" x2=".4" y2="1"><stop stop-color="white"/><stop offset=".5" stop-color="#c0cfc9"/><stop offset="1" stop-color="#536665"/></linearGradient>
+<g id="disk">
+<path d="M-53 0v25a53 19 0 0 0 106 0V0" fill="url(#steel)"/>
+<path d="M-52 21a52 18 0 0 0 104 0" stroke="#58ffe1" stroke-width="2"/>
+<ellipse rx="53" ry="19" fill="url(#lid)" stroke="#dcebe6"/>
+<ellipse rx="46" ry="15" stroke="#506060"/>
+<circle cx="-32" cy="22" r="2" fill="#091111"/></g>
+</defs>
+<g stroke="#acdfd9" opacity=".18"><circle r="149"/><circle r="203"/><circle r="97" stroke-dasharray="1 6"/></g>
+<g transform="rotate(-23)" stroke="#61ecd5">
+<ellipse rx="156" ry="39" opacity=".6"/>
+<ellipse rx="123" ry="34" cy="-31" opacity=".38"/>
+<ellipse rx="123" ry="34" cy="31" opacity=".38"/>
+<circle cx="155" cy="-5" r="4" fill="#101919"/>
+</g>
+<g transform="rotate(19) translate(0 -2)">
+<use href="#disk" y="20"/><use href="#disk" y="-13"/><use href="#disk" y="-46"/>
+</g>
+<g transform="rotate(-23)" stroke="#71ffe5">
+<path d="M-156 0a156 39 0 0 0 312 0" style="filter:drop-shadow(0 0 4px #63ffdf)"/>
+<path d="M-123 -31a123 34 0 0 0 246 0M-123 31a123 34 0 0 0 246 0" opacity=".68"/>
+<circle cx="-112" cy="27" r="3" fill="white"/>
+</g>
+<path d="M-184 -46h12m-6 -6v12M172 46h12m-6 -6v12" stroke="#60e5d4" stroke-width="2"/>
+</svg>
+<div>Total logs<b id="total">—</b><span id="rate">25 logs / sec</span></div>
+<div>Filtered logs<b id="filtered">—</b><span id="ratio"></span></div>
+<div>Active DOM nodes<b id="nodes"></b><span class="meter"><i></i></span></div>
+<div>Error rate · 60s<b id="percent"></b><canvas width="360" height="110" aria-label="Errors per second as a percentage of traffic"></canvas></div>
+</section>
+<section class="console" aria-label="Log explorer">
+<div class="bar"><div id="levels" role="group" aria-label="Severity"><button>All</button><button>INFO</button><button>WARN</button><button>ERROR</button><button>DEBUG</button></div>
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" placeholder="Search logs…" aria-label="Search logs"><button id="regex" aria-pressed="false" title="Regular expression" aria-label="Regular expression">.*</button><output id="matches"></output><button id="prev" aria-label="Previous match" title="Previous match (Shift + Enter)">↑</button><button id="next" aria-label="Next match" title="Next match (Enter)">↓</button></div></div>
+<div id="notice" role="alert" hidden></div>
+<div id="head" class="columns"><span>Line</span><span>Time · UTC</span><span>Level</span><span>Service</span><span>Message</span></div>
+<div id="view" tabindex="0" role="region" aria-label="Scrollable logs"><div id="spacer"><div id="pool"></div></div></div>
+<button id="latest" hidden>↓　Jump to latest</button>
+<footer><span id="range"></span><span id="follow">Following live</span></footer>
+</section></main></body></html>
